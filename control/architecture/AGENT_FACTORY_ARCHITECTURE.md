@@ -25,13 +25,21 @@ The autonomous development factory is an enabling capability, not the end produc
 - Agent Teams may be piloted separately, not a critical dependency while experimental and limited for nested teams/recovery. Managed Agents and self-hosted variants remain future candidates, subject to availability, licensing, security and operational tradeoffs; do not block current SDK path. Do not allow any agent to authorize its own scope, merge, deployment, or budget.
 - Future merchant-facing AI is separately isolated from the development factory: tenant-aware authorized tools, explicit customer data boundaries, audit, approvals for consequential actions; no access to development credentials.
 
+## Hybrid event-driven communication (owner approved 2026-12-30)
+- Git holds immutable task revisions, decisions and sanitized reports; Slack Socket Mode provides outbound event-driven wake-ups and notifications; reconcile Git every five minutes (configurable, rate-limit aware). Slack messages and public Git content are never execution authority. Authenticate the exact approved revision against local trusted policy. An authenticated issuer/signature must be bound to repository, task, revision, digest, scope and expiry for general dispatch. Until proven, only explicitly pinned, bounded fixture jobs are eligible; no live model dispatch. No public inbound endpoint.
+- A deterministic dispatcher receives and durably deduplicates events, maintains transactions, dependencies, priorities, leases and per-attempt state, and dispatches isolated workers within configured resource and policy limits. No AI inference is necessary for idle polling or routing.
+- Concurrent tasks are supported with separate workspaces, exclusive resource locks and atomic claims; begin with one real worker slot and verify two concurrent synthetic workers. Increase actual concurrency only after resource and cost measurements. Queue normal and urgent work without interrupting running tasks by default.
+- Task-specific mailbox and immutable revision updates are persisted. New work never silently changes an active task. At safe checkpoints a worker may explicitly accept an approved revision, pause or cancel cooperatively; otherwise changes wait for a subsequent run. Status queries read persisted state. Recovery distinguishes confirmed completion from uncertain side effects and never blindly repeats them.
+- Durable outbox records notifications and evidence; reports in Git precede Slack completion notices. Independently attributable server messaging, trusted reusable authorization and live agent checkpoint/resume are separate acceptance gates, not assumptions.
+
 ## Stage gates
-1. P0.3: complete independent runtime identity and actual dedicated-provider smoke tests, with verified cost controls. Offline test success alone does not prove live inference.
-2. P0.3B: prove SDK integration, one lead delegating to two scoped specialists, at least one verified nested delegation if supported, structured results, event/cost capture, enforced depth/concurrency/tool limits, and controlled interruption/resume. Synthetic task only; no product mutation. Enable only features proven by the chosen release.
-3. P0.4: authenticated, independently attributable agent Git handoff and private messaging, with immutable commit verification, deduplication, authorization and failure handling.
-4. P0.5: durable orchestrator job/approval state, lease and recovery, concurrency/admission and spending policies. Event-based notifications and approvals where supported, no dependence on manual copy/paste. Test stop/timeout/restart and idempotency.
-5. P0.6: deliver one small real code change through coordinator -> Claude lead/subagents -> independent Codex -> coordinator decision, including baseline and post-change checks, review and reproducible evidence. Do not deploy without approval.
-6. Phase 1: audit existing product, define a viable standalone commerce architecture and prioritized incremental roadmap; begin tested product delivery, not another documentation-only cycle. Continue improving orchestration alongside actual product work.
+1. P0.3: dedicated-provider runtime smoke tests scoped PASS; owner-confirmed spending controls, final charges not independently verified. See coordinator decision for attempt 004. No blanket authorization for further inference.
+2. P0.3C: implement and test hybrid event intake, persistent queue, isolation, mailboxes, bounded fixture workers, recovery and Git/Slack integration. Prove no manual task relay for the bounded fixture only when authorized transport and actual notification work. No paid inference or product mutation in this stage. If credentials or authenticated issuer are missing, explicitly report partial/blocked rather than claim live integration.
+3. P0.3B: prove SDK integration, one lead delegating to two scoped specialists, verified nested delegation if supported, structured results, event/cost capture, enforced depth/concurrency/tool limits, and controlled interruption/resume. Synthetic task only; no product mutation. Enable only features proven by the chosen release.
+4. P0.4: authenticated, independently attributable agent Git handoff and private messaging, with immutable commit verification, deduplication, authorization and failure handling; close remaining identity/transport gaps from P0.3C.
+5. P0.5: extend the durable orchestrator with production-quality job/approval state, lease and recovery, concurrency/admission and spending policies, end-to-end notifications and approval gates. Test stop/timeout/restart and idempotency.
+6. P0.6: deliver one small real code change through coordinator -> Claude lead/subagents -> independent Codex -> coordinator decision, including baseline and post-change checks, review and reproducible evidence. Do not deploy without approval.
+7. Phase 1: audit existing product, define a viable standalone commerce architecture and prioritized incremental roadmap; begin tested product delivery, not another documentation-only cycle. Continue improving orchestration alongside actual product work.
 
 ## Research basis (public sources)
 - https://academy.claude.com/collections/build-with-claude
@@ -44,5 +52,6 @@ The autonomous development factory is an enabling capability, not the end produc
 - https://code.claude.com/docs/en/agent-teams
 - https://code.claude.com/docs/en/workflows
 - https://www.anthropic.com/research/building-effective-agents
+- https://docs.slack.dev/apis/events-api/using-socket-mode/
 
 Re-verify version-dependent behavior before implementation. Apply the strategic checkpoints and approval gates defined in the communication protocol.
