@@ -1,0 +1,12 @@
+{
+  "task": "P0.3C",
+  "revision": 1,
+  "scope": "fixture",
+  "action": "proof",
+  "resources": [
+    "fixture"
+  ],
+  "dependencies": [],
+  "priority": 0,
+  "expires": 1798758000
+}
