@@ -34,3 +34,6 @@ Capture baseline before changes, define reproductions when applicable, run targe
 
 ## Public-repository mode
 The public-safe classification remains mandatory while any Git history is public. A change of visibility alone never authorizes publication of sensitive material. A future private evidence workflow must be separately approved and access-tested.
+
+## Owner approval through private coordination channel
+The owner may approve a pending bounded task or phase directly in the configured private coordination channel. The coordinator must verify the sender against the private owner registry, require an unambiguous task/phase and scope, and correlate the message with a pending decision. Bot/app messages, forwarded or quoted approvals, ambiguous replies and approvals from other identities are not authorization. Keep message metadata and internal identifiers in private records. Deduplicate by message identifier and task/phase; acknowledge the approval and communicate the next checkpoint. Approval does not bypass existing safety gates, budget limits, or the required execution handoff. No new approval is required for the same accepted scope unless circumstances materially change.
