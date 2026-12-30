@@ -166,14 +166,14 @@ def session(probe,stop):
         client.close()
         probe.mark("closed")
 
-def main():
+def main(factory=Probe):
     logging.disable(logging.CRITICAL)
     if os.getuid()==0 or len(sys.argv)!=1:raise PermissionError()
     os.umask(0o077)
     s=json.loads((Path(os.environ["CREDENTIALS_DIRECTORY"])/"socket").read_bytes())
     if not all(s[k] for k in ("sender","app_id","bot_user","team","channel","app","bot")):
         raise ValueError()
-    probe=Probe("transport.db",s)
+    probe=factory("transport.db",s)
     stop=threading.Event()
     for sig in (signal.SIGTERM,signal.SIGINT):
         signal.signal(sig,lambda *_:stop.set())
