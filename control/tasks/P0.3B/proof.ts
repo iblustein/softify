@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { z } from 'zod'
 
-export const revision = 'f643c504c041df40c127107a46ea678729cdf89d'
+export const revision = '2df6079f1a5802004d36c97169cdeac7e66b9529'
 export const model = 'claude-haiku-4-5-20251001'
 export const expected = {units: 11, revenue: 57, check: 68}
 export const schema = z.strictObject({units:z.literal(11), revenue:z.literal(57), check:z.literal(68)})

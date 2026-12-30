@@ -3,16 +3,13 @@ import json
 import uuid
 import os
 import time
-import threading
-pair = threading.Barrier(2,timeout=3)
 case = os.environ.get('CASE','forward')
 
 
 def result(role,value):
     if role in ('units','revenue'):
         print('begin',role,flush=True)
-        pair.wait()
-        print('paired',role,flush=True)
+        time.sleep(.12)
     if role=='revenue' and case=='malformed':
         return 'Total is 57.'
     if role==('units' if case=='reverse' else 'revenue'):
@@ -70,4 +67,5 @@ def reply(handler, data):
         emit('content_block_delta',index=i,delta=delta)
         emit('content_block_stop',index=i)
     emit('message_delta',delta=dict(stop_reason='end_turn' if isinstance(blocks[0],str) else 'tool_use',stop_sequence=None),usage=dict(output_tokens=50))
-    emit('message_stop')
+    if case!='truncated':
+        emit('message_stop')

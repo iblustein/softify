@@ -34,6 +34,8 @@ class Gate(unittest.TestCase):
 
     def test_limits(self):
         p = Policy()
+        p.account([1,0,0,1],'units',1,3)
+        p.account([1,0,0,1],'revenue',2,4)
         for i in range(12):
             p.admit('/v1/messages',body(i))
         with self.assertRaises(ValueError):

@@ -8,6 +8,17 @@ def verify(root, case):
     state = root/'state'
     events = list(map(json.loads,(state/'events').read_text().splitlines()))
     log = (root/'count').read_text().splitlines()
+    usage = [line.split() for line in log if line.startswith('usage ')]
+    pending = [line.split() for line in log if line.startswith('pending ')]
+    if case=='truncated':
+        assert len(pending)==1 and not usage and log.count('uncertain 1')==1
+        assert 'closed' in log and not (state/'complete').exists() and not (state/'checkpoint').exists()
+        assert not any(e['event'] in ('permit','entered') for e in events)
+        return
+    assert not any(line.startswith('uncertain ') for line in log)
+    assert sorted(int(x[1]) for x in usage)==list(range(1,len(pending)+1))
+    assert all(x[5:9]==['100','0','0','50'] for x in usage)
+    assert sorted(int(x[9]) for x in usage)==[450*i for i in range(1,len(usage)+1)]
     def select(name):
         return [x for x in events if x['event']==name]
     assert (state/'consumed').exists()
@@ -45,7 +56,12 @@ def verify(root, case):
     assert start[2]['role']=='audit' and start[3]['role']=='checksum'
     assert stop[2]['role']=='checksum' and stop[3]['role']=='audit'
     assert stop[0]['role']==('units' if case=='forward' else 'revenue')
-    assert max(log.index('begin '+r) for r in ('units','revenue')) < min(log.index('paired '+r) for r in ('units','revenue'))
+    assert len(usage)==9
+    children = [x for x in usage if x[2] in ('units','revenue')]
+    assert sorted(x[2] for x in children)==['revenue','units']
+    duration = min(int(x[4]) for x in children)-max(int(x[3]) for x in children)
+    assert duration>0
+    print('request overlap ms',duration/1000000)
     overlap = min(x['at'] for x in stop[:2])-max(x['at'] for x in start[:2])
     assert overlap>0
     print('overlap ms',overlap)
