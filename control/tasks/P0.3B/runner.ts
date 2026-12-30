@@ -1,0 +1,109 @@
+import { query, type HookCallback, type Options } from '@anthropic-ai/claude-agent-sdk'
+import assert from 'node:assert/strict'
+import * as fs from 'node:fs'
+import net from 'node:net'
+import { Proof, roles, prompts, model, revision } from './proof.ts'
+
+const p=new Proof()
+const home=process.cwd()
+assert(Object.keys(process.env).every(k=>['HOME','PATH','NoDefaultCurrentDirectoryInExePath'].includes(k)))
+assert(fs.readdirSync('/sys/class/net').every(n=>n==='lo'))
+for(const path of ['/run/credentials','/root/.claude','/etc/passwd','/var/lib','/home/user']) assert(!fs.existsSync(path))
+assert(fs.readdirSync(home).sort().join(',')==='gateway,scope')
+const cli=process.argv[2]
+const record=(data:object)=>fs.appendFileSync('events',JSON.stringify({at:Date.now(),...data})+'\n',{mode:0o600})
+const abort=new AbortController()
+let session='', fault=false
+const hook:HookCallback=async h=>{
+  try{
+    assert(!fault && h.session_id && (!session || session===h.session_id))
+    session=h.session_id
+    switch(h.hook_event_name){
+      case 'PreToolUse': {
+        const output=h.tool_name==='StructuredOutput'
+        if(output) assert(!h.agent_id)
+        const updatedInput=output?p.validate(h.tool_input):p.reserve(h.tool_name,h.tool_input,h.agent_id)
+        record({event:'permit',tool:h.tool_name,id:h.tool_use_id,parent:h.agent_id})
+        return {hookSpecificOutput:{hookEventName:'PreToolUse',permissionDecision:'allow',updatedInput}}
+      }
+      case 'SubagentStart': p.start(h.agent_type,h.agent_id);break
+      case 'SubagentStop': p.stop(h.agent_type,h.agent_id,h.last_assistant_message);break
+      default: throw Error()
+    }
+    record({event:h.hook_event_name,id:h.agent_id,role:h.agent_type,value:p.done.get(h.agent_type as typeof roles[number])})
+    return {}
+  }catch{
+    record({event:'denied',kind:h.hook_event_name,role:h.agent_type,tool:'tool_name' in h?h.tool_name:null})
+    fault=true
+    abort.abort()
+    return {continue:false}
+  }
+}
+const bridge=net.createServer(s=>{
+  const u=net.connect(home+'/gateway')
+  s.on('error',()=>u.destroy());u.on('error',()=>s.destroy())
+  s.pipe(u).pipe(s)
+})
+async function run(){
+  assert(process.getuid?.() && fs.readFileSync('scope','utf8').trim()===revision)
+  fs.writeFileSync('consumed',revision,{flag:'wx'})
+  await new Promise<void>(resolve=>bridge.listen(0,'127.0.0.1',resolve))
+  const addr=bridge.address()
+  assert(addr && typeof addr!=='string')
+  const env={
+    HOME:home,PATH:'/nonexistent',LANG:'C.UTF-8',TMPDIR:home,
+    ANTHROPIC_BASE_URL:'http://127.0.0.1:'+addr.port,ANTHROPIC_API_KEY:'local-placeholder',
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC:'1',DISABLE_AUTOUPDATER:'1',
+    CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH:'2',CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS:'2',
+    CLAUDE_CODE_DISABLE_BACKGROUND_TASKS:'1',CLAUDE_AUTO_BACKGROUND_TASKS:'0',CLAUDE_CODE_MAX_OUTPUT_TOKENS:'2048',CLAUDE_CODE_MAX_RETRIES:'0'
+  }
+  const opts:Options={
+    env,model,cwd:home,pathToClaudeCodeExecutable:cli,settingSources:[],strictMcpConfig:true,mcpServers:{},
+    tools:['Agent'],permissionMode:'dontAsk',canUseTool:async()=>({behavior:'deny',message:'outside proof'}),
+    systemPrompt:'You are NEO. Analyze only the synthetic fixture through the requested specialists. No background work.',
+    agents:Object.fromEntries(roles.map(r=>[r,{description:prompts[r],prompt:prompts[r],tools:r==='audit'?['Agent']:[],maxTurns:3}])),
+    hooks:{PreToolUse:[{hooks:[hook]}],SubagentStart:[{hooks:[hook]}],SubagentStop:[{hooks:[hook]}]},
+    outputFormat:{type:'json_schema',schema:{type:'object',additionalProperties:false,required:['units','revenue','check'],
+      properties:{units:{type:'integer'},revenue:{type:'integer'},check:{type:'integer'}}}},
+    maxTurns:8,maxBudgetUsd:1.3,abortController:abort,thinking:{type:'disabled'},persistSession:true
+  }
+  for(const resume of [false,true]){
+    if(resume){
+      const state=JSON.parse(fs.readFileSync('checkpoint','utf8'))
+      assert(state.revision===revision && state.session===session && state.cost===p.cost)
+      p.validate(state.result)
+    }
+    p.admit()
+    const q=query({prompt:resume?'Recover the previous structured result exactly from context. No Agent calls. Return via StructuredOutput.':
+      'In one message call Agent twice in parallel, subagent_type units and revenue respectively. Wait for both. Then call Agent once with subagent_type audit to verify their sum via its checksum specialist. Use the three returned integers as units, revenue and check via StructuredOutput.',
+      options:{...opts,...(resume?{resume:session}:{})}})
+    let complete=false
+    try{
+      for await(const m of q){
+        assert(!fault && Date.now()<p.deadline)
+        if(m.type==='system' && m.subtype==='init'){
+          assert(!session || m.session_id===session)
+          session=m.session_id
+          record({event:'init',session,tools:m.tools,model:m.model})
+          assert(m.tools.every(t=>['Task','Agent','StructuredOutput'].includes(t)) && m.mcp_servers.length===0)
+        }
+        if(m.type==='assistant' && m.parent_tool_use_id) record({event:'child',parent:m.parent_tool_use_id})
+        if(m.type==='result'){
+          record({event:'result',status:m.subtype,total:m.total_cost_usd,turns:m.num_turns,usage:m.usage})
+          assert(!complete && m.session_id===session && m.subtype==='success' && !m.is_error)
+          p.charge(m.total_cost_usd,m.num_turns)
+          const result=p.validate(m.structured_output)
+          if(!resume) fs.writeFileSync('checkpoint',JSON.stringify({revision,session,cost:p.cost,result}),{flag:'wx'})
+          else p.finish(result)
+          complete=true
+          break
+        }
+      }
+    }finally{q.close()}
+    assert(complete && !fault)
+    if(!resume) record({event:'stopped-at-checkpoint'})
+  }
+  assert(p.final && p.overlap)
+  fs.writeFileSync('complete',JSON.stringify({cost:p.cost,overlap:p.overlap,calls:p.calls}),{flag:'wx'})
+}
+run().then(()=>process.exit(0)).catch(()=>{record({event:'halt'});process.exit(1)})
