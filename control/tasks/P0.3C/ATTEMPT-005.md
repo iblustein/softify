@@ -1,0 +1,11 @@
+# P0.3C — Attempt 005: publication verification correction and independent closure
+
+Owner approved the bounded correction and fresh independent proof on 2026-12-30. Review ARCHITECT's decision  a824ecc35531a53c72e941b91a78c668e31d1943 and the reconciliation 28197dd05b142fd1e5faf30d29fad3e34e0db244.
+
+Implement precisely the proposed next bounded iteration in that decision. Attempt 004 remains PARTIAL and immutable. The current report-branch base is the already verified 38de94d2b6cd0595952045cba34683cd8b2a95db; verify it before any new activation, preserve the previous report and all prior states.
+
+TANK is the supervised bootstrap implementer for the correction. LINK is a deterministic dispatcher, not a self-modifying coding agent. It may not grant itself implementation authority, change its own trusted runtime, policies or credentials, or invoke unapproved workers. Future self-maintenance may be orchestrated as a bounded task assigned to an independently authorized NEO/TRINITY workflow with reviewed changes and controlled rollout; that is not in the current pilot.
+
+Reproduce and correct the reported verification mismatch, preserve authenticated reporter provenance, cryptographic signature verification, exact parent/path/content/branch checks and all negative gates. Review current official provider docs and retain private evidence of platform identity. Exercise corrected behavior and negative cases, including ambiguous delivery and no repeated creation. Verify old immutable report read-only without invoking its publisher or sending its completion.
+
+Prepare a distinct fresh deterministic fixture with unique revision/resource/state/report destination and approved base. Publish and read back sanitized readiness, issue dedicated READY and stop. ARCHITECT sends the only eligible independent wake after verification; no TANK/owner intervention for execution, publication or completion. Acceptance requires exact correlated receipt and single execution, autonomous internally verified publication, externally verified immutable report, matching dedicated Slack completion, healthy idle status and preserved history. No replay, permissions expansion, paid inference, product changes, general dispatch or deployment. Stop on uncertainty.
