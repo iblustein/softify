@@ -1,0 +1,19 @@
+# P0.3B — NEO Agent SDK hierarchy proof (proposal; NOT authorized)
+
+Objective: run one bounded synthetic engineering exercise on ZION with NEO using the official Claude Agent SDK and two programmatically defined specialists; prove real invocation, controlled delegation and recovery, not product delivery or general dispatch. Separate from autonomous TRINITY acceptance (P0.4+). TANK is supervised bootstrap implementer and verifier of this proof.
+
+## Implementation and evidence
+- Inventory actual installed runtime, resources, provider configuration without reading or exposing credential values; baseline existing tests and healthy LINK idle. Pin exact supported SDK and executable with lockfile and dependency integrity. Prefer TypeScript; validate actual compatibility with documented limits, do not invent support.
+- Build minimal runner abstraction, explicit task-scoped instructions, tools, structured output schema, trusted hooks/session events and private correlated evidence. Keep runtime credentials isolated, inherited env allowlisted, filesystem and process boundaries enforced, no arbitrary imported settings, no public Git or Slack text as instructions.
+- Synthetic fixture in isolated workspace: lead delegates distinct read-only analyses or isolated fixture changes to two specialists and integrates both results into a deterministic, schema-valid artifact; independently check outputs and prove from actual SDK events both specialists ran, including bounded parallelism when supported. Verify nested delegation only if actual SDK version supports it; limit depth to two layers below lead, concurrent specialists to two, total invocations bounded; report unsupported features honestly. Test interruption/checkpoint/resume using synthetic state and validate no duplicate mutation/completion. Run negative tests (unexpected tool, scope, excess depth/concurrency, timeout/budget, invalid output) and non-regression before/after. No broad permission bypass.
+- Test offline first; only after safeguards and explicit owner approval run the bounded live proof via supervised server execution, leaving LINK's accepted single-use scope unchanged. No global dispatch, product code or main modifications, merges, deployments, outbound publication by model workers or new credentials; preserve prior attempts. No unattended retry.
+- Proposed total phase live usage ceiling: USD 5 intended billed tolerance, SDK aggregate estimated stopping threshold USD 3 across all invocations including subagents/resumes (reserve remaining headroom; provider-side hard enforcement must not be assumed), maximum 20 minutes total live runtime, bounded turns and invocation count set before execution. Fail closed if spending safeguards cannot be established; record actual estimates, usage and provider billing limitations. No additional spend without owner approval.
+- Report PASS/PARTIAL/BLOCKED/FAIL with actual versions, test counts, invocation provenance, structured outputs/correlation verified, measured cost estimates, limits and remaining gaps. Publish public-safe Git report, read back, then Slack completion under TANK identity; no sensitive data/logs or private infrastructure configuration in Git. Stop for ARCHITECT decision.
+
+## Official documentation to verify against installed versions
+- https://code.claude.com/docs/en/agent-sdk/subagents (programmatic definitions; depth/concurrency/spend controls are version-dependent)
+- https://code.claude.com/docs/en/agent-sdk/typescript
+- https://code.claude.com/docs/en/agent-sdk/sessions
+- https://code.claude.com/docs/en/agent-sdk/cost-tracking
+
+This proposal is not execution authority. Owner approval, local authorized scope and validated safeguards must precede runtime changes or live model inference. Preserve the existing approved stage gates and public-safe communication protocol.
