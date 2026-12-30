@@ -30,6 +30,8 @@ def identity(web,s):
 
 class Listener(Adapter):
     armed=None
+    queue_type=Gate
+    receive=staticmethod(intake)
 
     def connect(self):
         from slack_sdk import WebClient
@@ -54,9 +56,9 @@ class Listener(Adapter):
                     and valid.is_set() and client is self.client):
                 ack()
                 return
-            db=Gate(self.db)
+            db=self.queue_type(self.db)
             try:
-                if intake(db,s,req.payload,self.armed,ack):self.wake.set()
+                if self.receive(db,s,req.payload,self.armed,ack):self.wake.set()
             finally:db.db.close()
         c.socket_mode_request_listeners.append(event)
         self.client=c
