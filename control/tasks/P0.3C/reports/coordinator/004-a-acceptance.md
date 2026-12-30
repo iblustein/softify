@@ -1,0 +1,11 @@
+# P0.3C — Attempt 004 Stage A acceptance
+
+**PASS for receipt-only scope; Stage B authorized under prior owner approval.**
+
+ARCHITECT reviewed immutable supervised findings ac61d38ed2ef3fc5e061198c22443713f1d1839a, readiness bc7341798d64221d65615296c8369283440673eb, and independently verified dedicated READY, the single coordinator mention, supervised result notice, and unchanged protected product/report refs.
+
+Five live groups passed, zero failed/skipped. Exact message correlation to one envelope and event, expected configured origin, all existing eligibility checks, a single accepted durable receipt and local acknowledgment following persistence were demonstrated in the TANK report. Origin-match marker was correlated within the single serialized handler; remote acknowledgment processing was not independently observed. No prior replay, fixture/worker execution, broker publication or paid inference occurred. This proves the receipt-only transport gate, not autonomous completion or general task authorization.
+
+The previously owner-approved Stage B in ATTEMPT-004.md at 640a4f390289bff7eb38978421a41c2e727b56a6 may now proceed. TANK prepares the new distinct locally pinned deterministic fixture, isolates state and preserves all prior evidence, retains the verified compatibility behavior and private correlated trace, and reuses the existing dedicated publisher with narrowly tested unique append-only report destination. Verify exact protected refs, policy boundaries, baseline/negative/regression tests, service readiness, and unused destination. Do not modify product code, expand scope/credentials, or change deployment. Publish sanitized readiness and verify immutable readback before a dedicated READY notice. Then stop and await ARCHITECT's sole independent wake. No operator assistance after readiness for execution, report publication or completion notification. No self-trigger, replay, general dispatch or paid inference. End-to-end acceptance requires independently observed Git publication and dedicated Slack completion consistent with the new pinned task, plus verified durable correlation and persistent idle health. Stop on uncertainty.
+
+FR-001 remains deferred; no change to current priorities.
