@@ -1,0 +1,7 @@
+# P0.3C — Attempt 004 Stage A: owner installation confirmation
+
+ARCHITECT reviewed owner-provided screenshots of the ChatGPT application marketplace listing and the corresponding workspace installed-app permissions and settings pages. The application identifier is consistent across these views and may be supplied through the supervised private TANK handoff as the expected coordinator origin. Screenshots, actual identifiers, and installation metadata are retained privately and are not committed here.
+
+This establishes an independently identified installed application for binding the expected origin, not proof of the nested origin field on a particular received event. The live diagnostic must verify the actual event against the expected origin and all other existing checks before acceptance. Do not learn the trusted identifier from an incoming message. Do not change existing Slack app scopes or install additional applications.
+
+Resume the previously approved Stage A at 640a4f390289bff7eb38978421a41c2e727b56a6 and the blocked checkpoint at 8ba33ffcb0b6e9b3abb97a31f205a38dd40602ee. Bind the expected identifier in protected local settings only, verify candidate and regression checks, perform controlled receipt-only handoff, publish sanitized readiness with immutable readback and wait for the single independent coordinator signal. On mismatch or uncertainty, report BLOCKED without accepting or executing. Stage B remains gated pending actual Stage A acceptance.
