@@ -1,0 +1,16 @@
+# SOFTIFY — Owner pause and resumption checkpoint
+
+Date: 2026-12-30. **PAUSED pending owner resumption.** No dispatch, inference, installation, runtime modification or deployment authorized by this checkpoint.
+
+## Exact restart point
+- P0.3C bounded deterministic fixture: [closed PASS](https://github.com/iblustein/softify/blob/12d4416bc49e41d0100ea7ac246aa5e576efe35d/control/tasks/P0.3C/reports/coordinator/005-final-acceptance.md). This does not authorize general live dispatch.
+- P0.3B Attempt 003: [PARTIAL, live admission consumed](https://github.com/iblustein/softify/blob/eea966b4882852cffc80b3d0e5fc72c59bac3b5e/control/tasks/P0.3B/reports/implementer/003-live-resumed.md). Live child delegation, distinct identities, actual parallel upstream requests and cancellation were demonstrated. Correct child content was rejected because Markdown JSON fencing violated the bare JSON contract. Nested delegation, final aggregate and checkpoint resume were not demonstrated live.
+- Next work is [ATTEMPT-004.md](https://github.com/iblustein/softify/blob/6411b64b82e3f2ed488b4dab28299bb817826f7e/control/tasks/P0.3B/ATTEMPT-004.md), offline-only. At checkpoint creation no new candidate or report has been presented for review. Do not launch or replay Attempt 003. No new live authorization or budget change.
+
+## Resume instructions
+When the owner requests continuation, give the exact immutable Attempt 004 document to TANK (supervised IDE bootstrap implementer). TANK must establish regression baseline; implement the bounded deterministic JSON framing adapter while retaining strict validation; test valid and invalid envelopes, exact SDK/transport simulations, nesting, same-session recovery, cutoff and LINK regressions; publish the new immutable candidate and sanitized readiness report; verify remote readback, notify Slack, and stop. ARCHITECT reviews Git and Slack directly. Any subsequent real provider test needs separate fresh approval and a new trusted admission. Do not require the owner to copy reports manually.
+
+## Foundation acceptance priority
+Consistent with the approved [agent factory architecture](https://github.com/iblustein/softify/blob/softify-control/control/architecture/AGENT_FACTORY_ARCHITECTURE.md), prioritize removal of the manual TANK relay immediately after the current SDK proof. The target is an authorized coordinator/owner-to-LINK-to-NEO-to-TRINITY-to-coordinator delivery loop with verified Git artifacts and Slack notifications, without an open owner IDE, local computer, SSH session or manual prompt forwarding. Require authenticated bounded task authorization, isolated worker roles, independent verification, idempotency, enforced budget/time/permission limits, pause/cancel/recovery and safe idle state. Owner approval must be possible through an authorized remote interaction; do not claim unattended chat monitoring or Slack authorization is implemented until separately proven. TANK remains a supervised bootstrap/diagnostic actor, not a mandatory production workflow relay. Close these acceptance gates through the planned P0.4/P0.5 work and prove a small real code change in P0.6. Do not enable general live dispatch prematurely or expand current Attempt 004 scope.
+
+The commerce product remains the goal; keep this foundation work minimal and evidence-driven. No action while paused.
