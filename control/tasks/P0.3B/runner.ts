@@ -1,6 +1,7 @@
 import { query, type HookCallback, type Options } from '@anthropic-ai/claude-agent-sdk'
 import assert from 'node:assert/strict'
 import * as fs from 'node:fs'
+import http from 'node:http'
 import net from 'node:net'
 import { Proof, roles, prompts, model, revision } from './proof.ts'
 
@@ -9,24 +10,52 @@ const home=process.cwd()
 assert(Object.keys(process.env).every(k=>['HOME','PATH','NoDefaultCurrentDirectoryInExePath'].includes(k)))
 assert(fs.readdirSync('/sys/class/net').every(n=>n==='lo'))
 for(const path of ['/run/credentials','/root/.claude','/etc/passwd','/var/lib','/home/user']) assert(!fs.existsSync(path))
+assert(!fs.existsSync('consumed'))
 assert(fs.readdirSync(home).sort().join(',')==='gateway,scope')
 const cli=process.argv[2]
 const record=(data:object)=>fs.appendFileSync('events',JSON.stringify({at:Date.now(),...data})+'\n',{mode:0o600})
 const abort=new AbortController()
 let session='', fault=false
+let release:()=>void
+const paired=new Promise<void>(resolve=>{release=resolve})
+let closing:Promise<void>|undefined
+function cancel(){
+  if(closing) return closing
+  fault=true
+  bridge.close()
+  closing=new Promise<void>(resolve=>{
+    const request=http.request({socketPath:home+'/gateway',path:'/cancel',method:'POST'},response=>{
+      record({event:response.statusCode===204?'sealed':'uncertain'})
+      resolve()
+    })
+    request.on('error',()=>{record({event:'uncertain'});resolve()})
+    request.setTimeout(1200,()=>request.destroy())
+    request.end()
+  }).finally(()=>abort.abort())
+  return closing
+}
+const toolIds=new Set<string>()
 const hook:HookCallback=async h=>{
   try{
-    assert(!fault && h.session_id && (!session || session===h.session_id))
+    assert(!fault && Date.now()<p.deadline && h.session_id && (!session || session===h.session_id))
     session=h.session_id
     switch(h.hook_event_name){
       case 'PreToolUse': {
         const output=h.tool_name==='StructuredOutput'
         if(output) assert(!h.agent_id)
+        assert(h.tool_use_id && !toolIds.has(h.tool_use_id))
+        toolIds.add(h.tool_use_id)
         const updatedInput=output?p.validate(h.tool_input):p.reserve(h.tool_name,h.tool_input,h.agent_id)
-        record({event:'permit',tool:h.tool_name,id:h.tool_use_id,parent:h.agent_id})
+        record({event:'permit',tool:h.tool_name,role:'subagent_type' in updatedInput?updatedInput.subagent_type:undefined,id:h.tool_use_id,parent:h.agent_id})
         return {hookSpecificOutput:{hookEventName:'PreToolUse',permissionDecision:'allow',updatedInput}}
       }
-      case 'SubagentStart': p.start(h.agent_type,h.agent_id);break
+      case 'SubagentStart':
+        p.start(h.agent_type,h.agent_id)
+        record({event:'entered',role:h.agent_type,id:h.agent_id})
+        if(p.overlap) release()
+        else await Promise.race([paired,new Promise((_,reject)=>setTimeout(reject,2500))])
+        assert(!fault && p.overlap)
+        break
       case 'SubagentStop': p.stop(h.agent_type,h.agent_id,h.last_assistant_message);break
       default: throw Error()
     }
@@ -34,12 +63,12 @@ const hook:HookCallback=async h=>{
     return {}
   }catch{
     record({event:'denied',kind:h.hook_event_name,role:h.agent_type,tool:'tool_name' in h?h.tool_name:null})
-    fault=true
-    abort.abort()
+    await cancel()
     return {continue:false}
   }
 }
 const bridge=net.createServer(s=>{
+  if(fault){s.destroy();return}
   const u=net.connect(home+'/gateway')
   s.on('error',()=>u.destroy());u.on('error',()=>s.destroy())
   s.pipe(u).pipe(s)
@@ -99,11 +128,12 @@ async function run(){
           break
         }
       }
-    }finally{q.close()}
+    }catch(error){await cancel();throw error}finally{q.close()}
     assert(complete && !fault)
     if(!resume) record({event:'stopped-at-checkpoint'})
   }
-  assert(p.final && p.overlap)
+  assert(!fault && p.final && p.overlap)
   fs.writeFileSync('complete',JSON.stringify({cost:p.cost,overlap:p.overlap,calls:p.calls}),{flag:'wx'})
 }
-run().then(()=>process.exit(0)).catch(()=>{record({event:'halt'});process.exit(1)})
+setTimeout(()=>void cancel(),50000).unref()
+run().then(()=>process.exit(0)).catch(async()=>{await cancel();record({event:'halt'});process.exit(1)})

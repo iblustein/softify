@@ -1,6 +1,6 @@
 """One-shot synthetic gateway. No general URL, credentials or model selection by clients."""
 import hashlib
-import http.client
+import runpy
 import http.server
 import json
 import os
@@ -19,6 +19,11 @@ class Policy:
         self.seen = set()
         self.lock = threading.Lock()
         self.failed = False
+
+    def cancel(self):
+        with self.lock:
+            self.failed = True
+            return 12 - self.remaining
 
     def admit(self, path, raw):
         with self.lock:
@@ -53,51 +58,29 @@ class Request(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            if self.path == '/cancel':
+                print('cancelled',policy.cancel(),flush=True)
+                self.send_response(204)
+                self.end_headers()
+                return
             n = int(self.headers['Content-Length'])
             if not 0 < n <= 90000 or self.headers.get('Transfer-Encoding'):
                 raise ValueError()
             raw = self.rfile.read(n)
             data = policy.admit(self.path, raw)
             print('admitted', n, data['max_tokens'], flush=True)
-            if not live:
-                import runpy
-                runpy.run_path(str(Path(__file__).with_name('simulate.py')))['reply'](self,data)
-                return
-            api = http.client.HTTPSConnection('api.anthropic.com', timeout=75)
-            headers = {'x-api-key': key, 'content-type':'application/json','anthropic-version':'2023-06-01'}
-            if self.headers.get('anthropic-beta'):
-                headers['anthropic-beta'] = self.headers['anthropic-beta']
-            api.request('POST', self.path, raw, headers)
-            res = api.getresponse()
-            print('status',res.status,flush=True)
-            if res.status != 200:
-                raise ValueError()
-            self.send_response(200)
-            self.send_header('Content-Type','text/event-stream')
-            self.end_headers()
-            for line in res:
-                self.wfile.write(line)
-            api.close()
+            simulator['reply'](self,data)
         except Exception:
-            with policy.lock:
-                policy.failed = True
+            policy.cancel()
             print('closed',flush=True)
             self.send_error(403)
 
 
 if __name__ == '__main__':
     policy = Policy()
-    live = 'CREDENTIALS_DIRECTORY' in os.environ
-    if (os.environ.get('PROOF_MODE') == 'supervised') != live:
-        raise SystemExit('mode mismatch')
-    if live:
-        key = (Path(os.environ['CREDENTIALS_DIRECTORY'])/'provider').read_text().strip()
-        conn = http.client.HTTPSConnection('api.anthropic.com',timeout=10)
-        conn.request('GET','/v1/models/'+MODEL,headers={'x-api-key':key,'anthropic-version':'2023-06-01'})
-        response = conn.getresponse()
-        if response.status != 200 or json.load(response)['id'] != MODEL:
-            raise SystemExit('catalog unavailable')
-        conn.close()
+    if 'CREDENTIALS_DIRECTORY' in os.environ or 'PROOF_MODE' in os.environ:
+        raise SystemExit('offline only')
+    simulator = runpy.run_path(str(Path(__file__).with_name('simulate.py')))
     with Server('gateway',Request) as server:
         os.chmod('gateway',0o660)
         server.serve_forever()

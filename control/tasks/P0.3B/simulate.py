@@ -1,6 +1,23 @@
 """Offline SSE fixture. No provider connection or inherited authorization."""
 import json
 import uuid
+import os
+import time
+import threading
+pair = threading.Barrier(2,timeout=3)
+case = os.environ.get('CASE','forward')
+
+
+def result(role,value):
+    if role in ('units','revenue'):
+        print('begin',role,flush=True)
+        pair.wait()
+        print('paired',role,flush=True)
+    if role=='revenue' and case=='malformed':
+        return 'Total is 57.'
+    if role==('units' if case=='reverse' else 'revenue'):
+        time.sleep(.18)
+    return json.dumps(dict(role=role,value=value),separators=(',',':'))
 
 
 def reply(handler, data):
@@ -22,14 +39,20 @@ def reply(handler, data):
             blocks = [call('audit')]
         else:
             blocks = [call('units'),call('revenue')]
+            if case=='reverse':
+                blocks.reverse()
+            if case=='serial':
+                blocks.pop()
+            if case=='forbidden':
+                blocks=[call('unauthorized')]
     elif 'checksum once' in history:
-        blocks = ['68'] if 'tool_result' in history else [call('checksum')]
+        blocks = [result('audit',68)] if 'tool_result' in history else [call('checksum')]
     elif 'total quantity' in history:
-        blocks = ['11']
+        blocks = [result('units',11)]
     elif 'total sales' in history:
-        blocks = ['57']
+        blocks = [result('revenue',57)]
     else:
-        blocks = ['68']
+        blocks = [result('checksum',68)]
     handler.send_response(200)
     handler.send_header('Content-Type','text/event-stream')
     handler.end_headers()

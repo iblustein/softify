@@ -9,6 +9,29 @@ def body(i=0, **extra):
 
 
 class Gate(unittest.TestCase):
+    def test_competing_cancel(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        for _ in range(30):
+            p = Policy()
+            p.admit('/v1/messages', body())
+            barrier = Barrier(5)
+            def compete(i):
+                barrier.wait()
+                try:
+                    p.admit('/v1/messages',body(i))
+                    return 1
+                except ValueError:
+                    return 0
+            with ThreadPoolExecutor(4) as pool:
+                futures = [pool.submit(compete,i) for i in range(1,5)]
+                barrier.wait()
+                boundary = p.cancel()
+                self.assertEqual(boundary,1+sum(f.result() for f in futures))
+                self.assertEqual(p.cancel(),boundary)
+                with self.assertRaises(ValueError):
+                    p.admit('/v1/messages',body(6))
+
     def test_limits(self):
         p = Policy()
         for i in range(12):

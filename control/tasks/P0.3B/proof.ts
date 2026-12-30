@@ -1,18 +1,25 @@
 import assert from 'node:assert/strict'
 import { z } from 'zod'
 
-export const revision = '8de1b6288835b277b0c60631a22465b9d67ddf7d'
+export const revision = 'f643c504c041df40c127107a46ea678729cdf89d'
 export const model = 'claude-haiku-4-5-20251001'
 export const expected = {units: 11, revenue: 57, check: 68}
 export const schema = z.strictObject({units:z.literal(11), revenue:z.literal(57), check:z.literal(68)})
 export const roles = ['units','revenue','audit','checksum'] as const
 type Role = typeof roles[number]
 export const fixture = 'Sales lines (quantity, unit price): (5,3),(6,7).'
+const contract=(role:Role)=>' Return only compact JSON {"role":"'+role+'","value":N} replacing N with your integer. No prose.'
 export const prompts = {
-  units: fixture+' Return total quantity as digits only.',
-  revenue: fixture+' Return total sales value as digits only.',
-  audit: 'Call checksum once via Agent with prompt "Sum 11 and 57. Digits only." Return its digits only.',
-  checksum: 'Sum 11 and 57. Digits only.'
+  units: fixture+' Calculate total quantity.'+contract('units'),
+  revenue: fixture+' Calculate total sales value.'+contract('revenue'),
+  audit: 'Call checksum once via Agent to sum 11 and 57. Use its value.'+contract('audit'),
+  checksum: 'Sum 11 and 57.'+contract('checksum')
+}
+export function decode(role:Role,raw:string){
+  assert(raw.length<=80)
+  const data=z.strictObject({role:z.literal(role),value:z.number().int().nonnegative()}).parse(JSON.parse(raw))
+  assert(raw===JSON.stringify(data))
+  return data.value
 }
 export class Proof {
   active = new Map<Role,string>()
@@ -45,7 +52,7 @@ export class Proof {
   }
   start(role:string,id:string){
     const r=z.enum(roles).parse(role)
-    assert(this.active.get(r)==='' && id && !this.ids.has(id))
+    assert(Date.now()<this.deadline && this.active.get(r)==='' && id && !this.ids.has(id))
     this.ids.add(id)
     this.active.set(r,id)
     if(this.active.get('units') && this.active.get('revenue')) this.overlap=true
@@ -55,12 +62,14 @@ export class Proof {
     assert(id && this.active.get(r)===id)
     const want=r==='units'||r==='revenue'?expected[r]:expected.check
     if(r==='audit') assert(this.done.get('checksum')===want)
-    assert(value?.trim()===String(want))
+    assert(this.overlap && Date.now()<this.deadline && value)
+    const actual=decode(r,value)
+    assert(actual===want)
     this.active.delete(r)
-    this.done.set(r,want)
+    this.done.set(r,actual)
   }
   validate(x:unknown){
-    assert(this.active.size===0 && this.ids.size===4 && this.done.size===4 && !this.final)
+    assert(Date.now()<this.deadline && this.overlap && this.active.size===0 && this.ids.size===4 && this.done.size===4 && !this.final)
     const a=schema.parse(x)
     assert(a.units===this.done.get('units') && a.revenue===this.done.get('revenue') && a.check===this.done.get('audit'))
     return a
