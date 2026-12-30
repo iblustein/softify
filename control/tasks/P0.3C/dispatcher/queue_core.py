@@ -57,9 +57,10 @@ def parse(pin,origin,raw):
         return m
 
 class Queue:
-    def __init__(self,path,slots=1,limit=1,resource_cap=8):
+    def __init__(self,path,slots=1,limit=1,resource_cap=8,first_revision=1):
         if not (1<=slots<=2 and 1<=limit<=64 and 1<=resource_cap<=8):
             raise ValueError()
+        self.first_revision=first_revision
         self.slots,self.limit,self.cap=slots,limit,resource_cap
         self.db=sqlite3.connect(path,timeout=.4,isolation_level=None)
         self.sql=self.db.execute
@@ -106,7 +107,7 @@ class Queue:
             task,rev=m["task"],m["revision"]
             k=f"{task}:{rev}"
             last=self.one("SELECT coalesce(max(rev),0) FROM jobs WHERE task=?",(task,))
-            if rev!=last+1 or self.one("SELECT count(*) FROM jobs")>=self.limit:
+            if rev!=(last+1 if last else self.first_revision) or self.one("SELECT count(*) FROM jobs")>=self.limit:
                 return False
             self.sql("INSERT INTO jobs VALUES(?,?,?,?,?,?,?,'queued',?,?)",
                      (k,task,rev,raw,json.dumps(pin),m["priority"],m["expires"],event,time.time()))
@@ -126,7 +127,7 @@ class Queue:
                     self.sql("UPDATE jobs SET state='blocked' WHERE k=?",(k,))
                     self.log(k,"blocked")
                     continue
-                if rev>1 and self.status(f"{task}:{rev-1}")!="succeeded":
+                if rev>self.first_revision and self.status(f"{task}:{rev-1}")!="succeeded":
                     continue
                 if any(self.one("SELECT state FROM jobs WHERE task=? ORDER BY rev DESC LIMIT 1",(d,))!="succeeded" for d in m["dependencies"]):
                     continue

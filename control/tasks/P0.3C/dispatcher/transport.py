@@ -18,7 +18,7 @@ def canonical(p,etag):
     if not (re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+",p.repo)
             and re.fullmatch("[a-f0-9]{40}",p.commit)
             and p.branch=="softify-control"
-            and p.path=="control/tasks/P0.3C/fixture.json"):
+            and p.path=="control/tasks/P0.3C/fixture-002.json"):
         raise ValueError()
     c=http.client.HTTPSConnection("raw.githubusercontent.com",timeout=8)
     try:
