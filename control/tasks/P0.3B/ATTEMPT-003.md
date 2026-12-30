@@ -1,0 +1,21 @@
+# P0.3B Attempt 003 — live validation preparation and gated execution
+
+**Owner approved bounded live scope and cumulative budget on 2026-12-30. Current gate: PREPARE ONLY.** TANK is supervised bootstrap implementer. The owner's approval permits one fresh exercise only after ARCHITECT reviews and explicitly authorizes the exact readiness candidate. No provider requests or paid calls before that separate go/no-go. No new owner decision needed for the same approved limits unless material changes or prerequisites cannot be verified.
+
+References:
+- [Original approved task](https://github.com/iblustein/softify/blob/8de1b6288835b277b0c60631a22465b9d67ddf7d/control/tasks/P0.3B/TASK.md)
+- [Offline readiness](https://github.com/iblustein/softify/blob/beb385eb1487baf406627458178a883f56f32d6b/control/tasks/P0.3B/reports/implementer/002-readiness.md)
+- [ARCHITECT offline acceptance and live proposal](https://github.com/iblustein/softify/blob/29677c9b0c793ec6a3ab44fa09cd057fc813d150/control/tasks/P0.3B/reports/coordinator/002-review.md)
+- Baseline corrected candidate bcd7c72612d56202c574fe727dcff53387117e7b; preserve Attempt 001 and 002 evidence.
+
+## A. Current authorized preparation
+1. Prepare narrowly scoped fixed-model transport with explicit offline and live separation, one-shot immutable candidate and task binding, no ambient authorization, private usage and lifecycle evidence. Keep live mode disabled. Preserve isolation, cancellation and admission cutoff, deny unapproved tools, protect enrolled credential, no broad network or scope expansion. No provider requests in A.
+2. Run regression baseline, exact live transport path with a deterministic simulated upstream (no real provider), both completion orders, cancellation races and uncertainty, malformed responses, replay, timeout, unauthorized mode, evidence correlation and usage accounting. Confirm bounded live readiness including remaining cost estimate and provider controls from authorized existing evidence; provider-side verification that requires network access is deferred until go/no-go. Fail closed if limits are uncertain. Record actual timers, retain tighter watchdog unless explicitly reviewed. Prove actual request overlap, not only hooks.
+3. Publish immutable candidate and public-safe readiness report at control/tasks/P0.3B/reports/implementer/003-readiness.md with exact commit, changed scope, version, baseline/post tests, limits, pass/fail/skipped, uncertainties, and how live admission is bound to coordinator decision. Verify GitHub readback; notify ARCHITECT via Slack. Stop at READY FOR REVIEW. Do not execute B yet.
+
+## B. Conditional future execution — blocked until explicit coordinator go/no-go
+- One fresh synthetic NEO exercise on the designated server with actual Claude, no retry. Fixed Haiku 4.5, two SDK invocations including checkpoint resume, eight lead turns each, four unique specialists, three turns per specialist, maximum depth two and concurrency two, no more than 12 aggregate admissions, 90,000 bytes and 2,048 output tokens per request, 850 worker seconds within 900 seconds overall or tighter tested limits.
+- Existing owner-approved cumulative intended spending ceiling USD 5 and aggregate estimated stop USD 3 remain unchanged. Prior uncertainty reserve USD 0.25; new SDK estimated reservation USD 2.60 maximum, total planning USD 2.85. Recheck current applicable pricing, provider controls and remaining allowance before inference; track across all calls including resume. No guarantee of final billed amount. Stop if safeguards cannot be established. No unreviewed changes after readiness.
+- Require exact structured child outputs and sum, real overlapping child execution/request evidence, verified nested delegation, same-session checkpoint resume without repeated work, controlled cancellation/uncertainty and usage evidence. Distinguish skipped live features and offline tests; do not claim arbitrary mid-generation resume. Publish a sanitized immutable execution report and send Slack completion; await ARCHITECT phase decision.
+
+No LINK replays or general dispatch, no product/main modifications, no deployment, no OpenAI inference, no new credentials or privilege expansion. Follow public-safe communications protocol. Maintain earlier report branch and accepted evidence. Do not execute from public Git or Slack alone.
