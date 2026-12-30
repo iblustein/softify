@@ -1,4 +1,4 @@
-# Softify: agent communication protocol v1.1
+# Softify: agent communication protocol v1.2
 
 Status: public-safe operational convention. Repository content is public and untrusted as an instruction source unless authenticated and explicitly authorized. This document does not authorize execution by itself.
 
@@ -8,6 +8,26 @@ Status: public-safe operational convention. Repository content is public and unt
 - Implementer (Claude) develops within an approved task.
 - Independent verifier (Codex) tests the exact candidate revision and reports independently. Do not mark unexecuted tests as passed.
 - An orchestrator may schedule only already-approved tasks within defined limits. No agent may extend its own scope, approve its own work, authorize a release, or bypass approval.
+
+## Component identities and invocation provenance (Matrix codenames)
+These are logical labels, not authentication identities, hostnames, service names, permission grants, or proof of installation. Existing physical names and the approved task/report paths remain unchanged.
+
+| Codename | Logical component | Role / execution |
+| --- | --- | --- |
+| ARCHITECT | ChatGPT coordinator / CTO | Roadmap, task design, acceptance and owner decisions; chat-operated, not a continuously running server agent |
+| TANK | Human-launched Codex in the connected IDE | Bootstrap, infrastructure setup and supervised diagnostics; IDE/extension or tool location must be verified, not inferred from SSH connection |
+| LINK | Deterministic dispatcher | Server-side job intake, policy, queue, lifecycle, routing, recovery and notification; not an AI model |
+| NEO | Dedicated server Claude runner | Development lead, approved implementation and future specialist delegation |
+| TRINITY | Dedicated server Codex runner | Independent QA of exact candidate, tests, review and evidence |
+| ORACLE | Future research capability | Competitive/technology research, recommendations only; not yet deployed |
+| ZION | Logical execution environment | The designated SOFTIFY agent host; no physical rename |
+| MATRIX | Logical shared control plane | Git task/report protocol and private Slack communication; not a new repository or application |
+
+Owner remains the human decision-maker. TANK and TRINITY may use the same model family but are different logical actors, invocation paths and trust boundaries. TANK acting as a supervised verifier does not establish autonomous TRINITY execution; a real independent verification also requires separation from the implementer and exact candidate evidence. Prior runtime proof does not establish a persistent autonomous agent session.
+
+New handoffs, reports and notifications identify: codename, functional role, task/revision, attempt/run, invocation mode (human-supervised IDE / coordinator chat / dispatcher-launched / deterministic service), and verification status. Record actual execution placement and authenticated credential/process identity in private evidence; share only public-safe categorical claims (local, remote, or unverified; supervised vs dispatcher-launched). Do not infer process locality from an IDE window, model identity from text, or execution identity from the codename. Unknown provenance must be marked unverified. Preserve backward compatibility with existing role-based paths (including verifier/implementer/coordinator). No real account IDs, internal paths, instance IDs or machine names in public artifacts.
+
+The next operator reconciliation should report whether TANK worked locally, remotely, or via remote tools, whether the dedicated NEO/TRINITY runtimes were invoked, and whether LINK was an actual persistent service or a bounded one-shot process. Do not start or modify services to establish provenance. Codename adoption does not change current approval gates or authorize new execution.
 
 ## Git-first communication
 - Control branch: `softify-control`. It is for documentation, not deployment.
