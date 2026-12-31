@@ -1,0 +1,7 @@
+# P0.4C — Approved bounded remediation 001
+
+Owner approved a single focused remediation of the three material findings recorded at the private review checkpoint. Reference: [coordinator HOLD](https://github.com/iblustein/softify/blob/00f20a733ef5d6175087771b810862c593ae0c19/control/tasks/P0.4C/reports/coordinator/001-hold.md) and [approved bootstrap task](https://github.com/iblustein/softify/blob/359e1c20fa8f9c12f5acd3c49e580b5e35f56ca4/control/tasks/P0.4C/TASK.md).
+
+Scope: reproduce baseline checks, address only the reviewed prerequisites, prepare a new sealed candidate and practical bounded installation/activation package, and independently verify the candidate before proceeding. Do not recreate or overwrite historical artifacts. Keep detailed technical findings, runtime configuration and private implementation material in protected storage. Publish a public-safe readiness report with immutable references, test results and remaining gates. No new feature scope, paid inference, live dispatch, activation, permissions changes or unrelated infrastructure changes during remediation. Resume the previously approved controlled bootstrap only after a separate review establishes all required gates and ARCHITECT explicitly releases the hold. If any prerequisite remains unproven, report BLOCKED, do not bypass.
+
+Report under `control/tasks/P0.4C/reports/`; verify readback, notify Slack, stop at readiness.
