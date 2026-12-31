@@ -1,0 +1,9 @@
+# P0.4B — Coordinator readiness review
+
+Date: 2026-12-31. **Reported offline checks PASS; autonomous execution not yet verified.**
+
+The [immutable implementer report](https://github.com/iblustein/softify/blob/be7e930737209ac98354037fbe70cc955f224a9f/control/tasks/P0.4B/reports/implementer/001-readiness.md) matches the completion notification and branch readback. The reported 218/218 combined checks include 179 baseline and 39 targeted/adversarial checks. The report-only commit was inspected. The private package is represented by its reported digest; ARCHITECT has no direct access to independently inspect or validate its bytes, executable code or installation proposal. No independent review of that private candidate or live activation is claimed. The main and reports branch heads are unchanged. The existing active branch protections were observed; the reported publication warning does not by itself establish a policy change. Retain protections; separately reconcile publication provenance during authorized setup.
+
+Accept the reported offline milestone for planning. Next priority is a bounded one-time bootstrap, with read-only separate review of the exact private package, regression and isolation validation, a reviewed installation and enrollment checkpoint, then a zero-provider-call deterministic mobile approval demonstration. Require separate owner authorization before provisioning, activation or changes to permissions/credentials; preserve all prior runtime state and report history. Do not proceed on a mere report of tests if a material review or enrollment prerequisite is unmet. No additional scope, live execution, paid inference or service modification is authorized by this review.
+
+Continue minimizing workstation dependency; defer reusable factory extraction and broader hierarchy proof until the minimal independent delivery loop is established.
