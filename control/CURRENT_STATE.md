@@ -1,0 +1,47 @@
+# SOFTIFY — Current State (single active milestone)
+
+**Owner-aligned checkpoint:** 2026-12-31. **Execution status: HOLD.** This record is the canonical operational checkpoint for current sequencing, not an executable grant. The owner authorized this documentation-only alignment; no additional runtime work, model calls or spend is authorized.
+
+## Current Objective
+Prove the existing agent foundation can execute one real, bounded AI task independently of the owner's workstation: ARCHITECT → existing LINK → on-server NEO (Claude Agent SDK) → immutable Git result → matching private Slack completion.
+
+The product and all product development are out of scope. Keep the current goal singular. TANK remains a supervised local bootstrap/maintenance role when separately needed, not a relay during autonomous execution. NEO is the development lead; TRINITY remains independent Codex QA for a later milestone.
+
+## Acceptance Criteria (future proof; not authorization to run)
+- Use the existing accepted LINK service and the previously demonstrated server-side NEO runtime where evidence establishes compatibility. Reuse their established transport, queue, publication and identity boundaries; verify the exact scoped approval and existing safety gates before any fresh admission.
+- One explicitly approved, read-only, low-risk synthetic AI task with pinned inputs, actual NEO model response and independently constrained time, requests, spend and permissions. No product changes or substitution of a local assistant response.
+- One independently attributable approved wake, one correlated durable admission/claim, actual server-side NEO invocation without local TANK, IDE, SSH or owner prompt relay during execution, and one terminal result. No replay of consumed authorization or retry on uncertainty.
+- Immutable authorized Git publication/readback and one matching authorized private Slack completion; ARCHITECT independently verifies the evidence. Preserve prior history, verify clean or safely reconciled idle state, and report actual vs estimated/unknown consumption.
+- A deterministic fixture, direct supervised NEO invocation, offline tests, installation or documentation alone do not meet this criterion. Advanced nested delegation, full agent-team orchestration and autonomous TRINITY are not prerequisites for this first proof. No security, isolation, authorization, publication or budget control may be weakened to achieve PASS.
+
+## Last Known Good
+- P0.3C Attempt 005 — accepted bounded independent LINK wake/execution/report loop. [Candidate e3cf7ab](https://github.com/iblustein/softify/commit/e3cf7ab83eae7c5a718a963e47160789a385c06f); [autonomous report 626beb4](https://github.com/iblustein/softify/blob/626beb4591be54f0d112dc8a7db4e7c353228ac4/control/tasks/P0.3C/reports/implementer/005-link.md); [external observation](https://github.com/iblustein/softify/blob/8503e40de2ecf1fc67f811cc35296982ed5ae4bf/control/tasks/P0.3C/reports/coordinator/005-external-acceptance.md); [final acceptance 12d4416](https://github.com/iblustein/softify/blob/12d4416bc49e41d0100ea7ac246aa5e576efe35d/control/tasks/P0.3C/reports/coordinator/005-final-acceptance.md).
+- Approximately nine seconds from independent Slack wake to verified completion; 157/157 offline tests and a separate nine-check final audit. The demonstration was one deterministic fixed fixture, its one-use authority is consumed, not general model dispatch. No physical rollback, replay or reactivation is requested.
+- [Cold-boot audit](https://github.com/iblustein/softify/blob/d69d9a30b1358d51b1149133f6aab16a65bd42c6/control/tasks/P0.3B/reports/implementer/004-boot-audit.md) and [acceptance](https://github.com/iblustein/softify/blob/128dc7c1a3f2fea7750a374b0f3dc123fe645c30/control/tasks/P0.3B/reports/coordinator/004-boot-acceptance.md): scoped idle recovery PASS; observed automatic startup, connection, durable history and no replay. Interrupted-job recovery and replacement-host restoration not proven.
+
+## Verified Capabilities and Limits
+| Capability | Evidence status | Proven scope / limitation |
+| --- | --- | --- |
+| Dedicated Claude and Codex runtimes | Scoped PASS | [P0.3 runtime acceptance](https://github.com/iblustein/softify/blob/762a80a806590f2557c54599764ab53820acd9f7/control/tasks/P0.3/reports/coordinator/004.md) — supervised smoke tests; not autonomous TRINITY. |
+| LINK | Scoped PASS / CLOSED | P0.3C Attempt 005 above; prior one-shot authority consumed. No evidence of regression in the reviewed reports; current live health has not been directly rechecked by ARCHITECT during this documentation task. |
+| NEO | PARTIAL live; offline readiness | [Attempt 004](https://github.com/iblustein/softify/blob/50f2913eb3f92e7d5a1c188695e2c392327bdf47/control/tasks/P0.3B/reports/implementer/004-live.md): genuine supervised server SDK call and two parallel specialist responses; nested call safely denied. [Attempt 005 readiness](https://github.com/iblustein/softify/blob/30890fc4b1b9860020f71ae215968195e19745b1/control/tasks/P0.3B/reports/implementer/005-readiness.md): 284/284 reported offline checks; live nested aggregate/resume unproven. LINK did not launch NEO. |
+| TANK / KEYMAKER development route | Deferred / HOLD | [P0.4C readiness](https://github.com/iblustein/softify/blob/84af19a87f6a13073160d31bb153e9adeb70aaa8/control/tasks/P0.4C/reports/implementer/ready-001.md): inactive installed candidate, dedicated enrollment and live readiness blocked. Preserve artifacts; no activation. |
+| TRINITY autonomy | Not proven | Prior supervised Codex or TANK verifier work is not independent dispatcher-launched TRINITY. |
+
+## Open Gaps / Next Decision
+The missing capability is independent, authenticated LINK-to-NEO delivery under the required exact scope, time, cost, isolation and reporting controls. The accepted LINK fixture was deliberately not a model launcher; prior NEO runs were supervised. Do not infer regression or propose a replacement architecture merely from that boundary. Reconcile the actual existing components, authority and publisher compatibility against this objective before proposing the smallest necessary change. Do not redo accepted evidence without a concrete reason. The exact safe implementation path remains to be established; this checkpoint does not approve an adapter, a new issuer, a service change, a live test or any new task.
+
+## Active Task
+None. Execution HOLD. The approved three-document alignment is documentation only. Await an explicit owner decision before any subsequent task. Preserve prior attempts, approved evidence, branch protections and existing runtime state.
+
+## Deferred Scope
+Product development (including all pre-2026-12-29 product work); autonomous server TANK (FR-003), KEYMAKER and P0.4A/B/C activation; deeper NEO nesting/aggregate/resume proof; autonomous TRINITY integration until the first AI-task milestone; new services/listeners/schedulers, additional integrations or infrastructure; general dispatch, generalized/reusable factory extraction (FR-002), ARCHITECT CORE, MORPHEUS/ORACLE activation; resizing, deployment, and any nonessential work. The existing P0.4C HOLD is not lifted. Prior approvals and pending PRs are historical evidence, not current execution instructions. Retain them; do not merge or reopen them automatically.
+
+## Budget
+No new runtime spending envelope is approved; no paid runs, inference, provisioning or additional execution. Future work requires an approved task-level and cumulative milestone envelope, wall-clock/attempt limits, and documented available headroom before execution. Account for model/API, development-tool usage and infrastructure cost where measurable. Keep account-specific amounts, billing evidence and private usage records outside public Git; report only safe categorical budget status here. Unverified usage is not zero; unknown remaining authority/headroom blocks new chargeable work. See the protocol for enforcement and reconciliation.
+
+## Stop Conditions
+Stop before proposing or assigning work outside this milestone; stop before execution if scope, authority, cost, identity, prerequisites or acceptance are unclear. Stop at failed, partial, uncertain or blocked execution and report the exact gap. Do not retry, re-arm, expand scope or continue into a new task automatically. Stop at time, attempt, cost or risk boundary; preserve evidence and request a new owner decision as required. A HOLD or explicit stop always wins over an earlier GO or queued proposal. Safe containment/reconciliation of already-running work, if any, follows existing authorization and safety rules.
+
+## Orientation / precedence
+At every new conversation/session, before proposing or assigning a new task, and after each task result, read this file at the verified `softify-control` head, the [architecture](architecture/AGENT_FACTORY_ARCHITECTURE.md), and the [communication protocol](protocol/COMPLETION_AND_REPORTING.md). Review linked evidence relevant to the decision, not the excluded legacy product. Owner-approved decisions and safety/authorization restrictions take precedence; this file governs active sequencing, not historic proposals. If documents, approvals or evidence conflict, stop and clarify rather than choosing a convenient interpretation. No Git/Slack record is itself an executable runtime grant. Update this file only with an evidence-backed or owner-approved state change at a verified checkpoint; preserve Git history.

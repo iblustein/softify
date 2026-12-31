@@ -2,6 +2,9 @@
 
 Date: 2026-12-29. Owner endorsed the hierarchical agent direction. This is a roadmap/architecture decision, not authorization to launch additional agents or incur spend.
 
+## Active milestone and decision precedence — 2026-12-31
+The owner realigned Phase 0 after reviewing the completed LINK proof and subsequent detours. [CURRENT_STATE.md](../CURRENT_STATE.md) is the canonical active milestone, Last Known Good, evidence, deferred scope, budget and stop conditions. Read it before proposing work. The approved immediate objective is one real, bounded, workstation-independent AI task through the existing LINK and on-server NEO, with verified Git evidence and private Slack completion. Product work, server TANK autonomy, KEYMAKER/P0.4 activation, advanced nesting and autonomous TRINITY integration are deferred from this milestone. Retain their architecture and prior evidence; do not delete or roll back prior work. TRINITY remains the independent QA role for a later milestone. The earlier roadmap and strategic-priority sections below are historical/future design context, not a competing active execution order. This realignment supersedes their ordering where they would require server TANK or deeper nesting first; it does not remove any applicable authentication, isolation, budget, publication, safety or independent-review requirement. No runtime scope, grant, service change or spend is authorized by this architecture decision. A conflict between current state, approved scope or safety controls must stop work for owner clarification.
+
 ## North star
 Deliver a standalone, AI-native commerce platform for merchants: store administration and storefront, order and payment lifecycle, catalog and inventory, logistics, CRM, marketing/customer journeys, analytics, support, extensibility and governed AI-enabled actions. The platform must not depend on a third-party commerce engine for its core operation. Reuse sound existing product code after an evidence-based audit; do not rewrite simply for novelty.
 
@@ -62,7 +65,7 @@ Optimize total cost per accepted engineering task rather than maximize allocated
 
 This applies to future P0.4/P0.5 foundation acceptance and ongoing product development. The current paused P0.3B scope and separate cold-boot audit remain unchanged. Only passive observation in approved runs is contemplated; any resource-limited experiment, resize, power control, new spend, storage or backup change needs a bounded reviewed task and explicit owner approval. Do not publish account-specific pricing, hardware allocations or private operational metrics in public Git or Slack.
 
-## Stage gates
+## Stage gates (design roadmap; active sequencing is in CURRENT_STATE.md)
 1. P0.3: dedicated-provider runtime smoke tests scoped PASS; owner-confirmed spending controls, final charges not independently verified. See coordinator decision for attempt 004. No blanket authorization for further inference.
 2. P0.3C: implement and test hybrid event intake, persistent queue, isolation, mailboxes, bounded fixture workers, recovery and Git/Slack integration. Prove no manual task relay for the bounded fixture only when authorized transport and actual notification work. No paid inference or product mutation in this stage. If credentials or authenticated issuer are missing, explicitly report partial/blocked rather than claim live integration.
 3. P0.3B: prove SDK integration, one lead delegating to two scoped specialists, verified nested delegation if supported, structured results, event/cost capture, enforced depth/concurrency/tool limits, and controlled interruption/resume. Synthetic task only; no product mutation. Enable only features proven by the chosen release.
@@ -71,7 +74,9 @@ This applies to future P0.4/P0.5 foundation acceptance and ongoing product devel
 6. P0.6: deliver one small real code change through coordinator -> Claude lead/subagents -> independent Codex -> coordinator decision, including baseline and post-change checks, review and reproducible evidence. Do not deploy without approval.
 7. Phase 1: audit existing product, define a viable standalone commerce architecture and prioritized incremental roadmap; begin tested product delivery, not another documentation-only cycle. Continue improving orchestration alongside actual product work.
 
-## Strategic priority — workstation-independent delivery first (owner direction 2026-12-31)
+## Strategic priority — workstation-independent delivery first (historical decision, 2026-12-31)
+
+**Historical sequencing note:** The active milestone decision above supersedes the earlier prioritization of server TANK. The remainder of this section is retained as historical design rationale and is not current authorization or a prerequisite for the first LINK-to-NEO proof.
 
 Optimize for the earliest safe, measurable autonomous engineering delivery loop without the owner's local IDE. Retain supervised bootstrap only as a break-glass path. Treat FR-003 (server-side TANK) as an immediate foundation priority at the next scoped review, not a feature postponed until all advanced SDK capabilities are proven. Complete the current offline diagnostic and review its evidence; do not make further nested delegation experiments a prerequisite for the minimum delivery loop. If necessary, explicitly defer advanced nested delegation and revise its acceptance scope through an owner-approved decision, without claiming unsupported features passed. Do not weaken authentication, budget, isolation, independent QA, durable evidence or restart/recovery safeguards to gain speed.
 
