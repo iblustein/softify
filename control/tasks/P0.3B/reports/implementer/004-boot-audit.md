@@ -1,0 +1,19 @@
+# P0.3B cold-boot recovery audit — PASS for observed idle recovery
+
+2026-12-31. TANK, supervised IDE implementer, used remote read-only observation and local Git. [Owner pause checkpoint](https://github.com/iblustein/softify/blob/829ec73992cb881da32653cd55c81c2f748ed83c/control/tasks/P0.3B/004-OWNER-PAUSE.md). Observation began roughly one minute after the owner-controlled boot. No manual service startup, restart, wake, replay, inference, configuration change or fixture execution. Attempt 004 has not started.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Natural startup | PASS | Enabled LINK was running by 2.83 seconds of boot time. Its required publication socket was listening automatically. No failed system units, LINK restarts or manual startup requirements observed. Legacy listeners were inactive. |
+| Identity and transport | PASS | Expected non-login service identity. One post-boot identity success, handshake and connection. Established encrypted-transport socket, healthy Git status, post-boot reconciliation and heartbeat advancing across multiple observations over two minutes. |
+| Idle state | PASS | Previous success retained. No queued or running jobs, task locks, active worker or pending outbox entries. The consumed scope remained disarmed. NEO and TRINITY are on demand and correctly inactive. |
+| Durable state | PASS | Stable in-memory copies of both databases passed integrity and foreign-key checks. Empty queue write-ahead log. Unique deduplication keys retained. One correlated signal, receipt, handoff, acknowledgment, job, attempt, successful transition and proof. No post-boot queue transitions. |
+| Publication and delivery | PASS | One sent outbox entry with one attempt. Fixture pin, manifest digest, exact proof, correlation, verification order and delivery reference matched. [Original report](https://github.com/iblustein/softify/blob/626beb4591be54f0d112dc8a7db4e7c353228ac4/control/tasks/P0.3C/reports/implementer/005-link.md) matched the stored body digest and unchanged reports head. Exact prior Slack completion confirmed. No new coordination messages before audit reporting or publication socket admissions observed. |
+| One-shot preservation | PASS | Prior worker consumption markers and the [Attempt 003](https://github.com/iblustein/softify/blob/eea966b4882852cffc80b3d0e5fc72c59bac3b5e/control/tasks/P0.3B/reports/implementer/003-live-resumed.md) persistent marker predate boot. Three admissions, three usage records and sealed halt retained. No new live evidence writes. No final checkpoint or completion existed for that stopped run, as expected. |
+| Installed artifacts | PASS | 24 LINK Python files matched the accepted Git candidate. Three installed unit definitions matched staged copies. SDK archive matched the retained baseline and passed archive integrity. All 11 hierarchy candidate files and the sealed compiled dependency digest matched preparation evidence. |
+| Credential isolation | PASS | Separate non-login identities, restricted credential source permissions and service-specific read-only mount access verified through metadata. No secret values read or provider calls made. |
+| Baseline capacity | PASS | CPU, memory, swap, disk and inode observations showed ample idle headroom. No sampled swapping or I/O wait. Detailed sizing observations retained outside public Git. |
+
+**Evidence limits.** No unauthorized execution, duplicate notification or replay appeared in the observed processes, scoped journal, transport history or durable state. No provider-side billing or exhaustive host-wide execution history was queried. Absolute absence of activity outside retained evidence is unverified. Idle samples cannot establish peak capacity. Recovery of an interrupted job and restoration to a replacement host were not tested.
+
+No corrective action indicated for the observed recovery. Await ARCHITECT review before separate offline work.
