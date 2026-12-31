@@ -81,6 +81,14 @@ At that checkpoint, evaluate FR-002: a versioned, project-neutral reusable facto
 
 This sequencing decision takes precedence over earlier roadmap language suggesting FR-003 must await proof of every advanced SDK capability. It does not authorize new inference, general dispatch, installation, privilege changes, deployment or other runtime work. Obtain a separate bounded task approval after reviewing the current offline diagnostic.
 
+## Outcome-driven engineering — owner-endorsed operating principle (2026-12-31)
+
+The factory exists to turn validated business needs into demonstrably useful, accepted engineering outcomes. A closed ticket, passing compilation, or large number of tests alone is not success. Optimize for time, quality and cost per accepted outcome. Maintain traceability from the business objective through requirements, implementation, independent evidence and product acceptance.
+
+Use a lightweight goal contract: problem and intended user/business outcome, prioritized scope and explicit non-goals, observable acceptance criteria agreed before implementation, relevant constraints and dependencies, budget/authorization boundary, and an evidence-based completion decision. MORPHEUS analyzes needs and product outcomes, ORACLE provides research when useful, ARCHITECT translates approved goals into bounded delivery increments, NEO implements, TRINITY independently verifies against the requirements and regression/security criteria, and the coordinator reviews outcome evidence. Unmet, ambiguous, or unobservable criteria are reported as such; distinguish functional correctness from measured business results. Refine requirements through a new approved revision where necessary, rather than silently changing the acceptance bar. The owner decides material tradeoffs.
+
+Demonstrate this lifecycle first on the smallest practical real delivery after the workstation-independent handoff gate. Later evaluate goal-level bounded approvals, reusable project onboarding, organizational learning and cross-project reporting once basic delivery is proven. Goal-level approval is not blanket authorization: existing task, spending, security, release and human decision boundaries remain in force. Do not add a dashboard, new role deployment, advanced framework or extra infrastructure work as a prerequisite for this first outcome. This is a strategic sequencing and acceptance principle only; current approved execution scope is unchanged.
+
 ## Research basis (public sources)
 - https://academy.claude.com/collections/build-with-claude
 - https://code.claude.com/docs/en/agent-sdk/overview
