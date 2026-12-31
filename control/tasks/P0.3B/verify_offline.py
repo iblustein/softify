@@ -5,9 +5,17 @@ import sys
 
 
 def verify(root, case):
+    original = case
+    if case in ('fenced-forward','fenced-reverse','fenced-invalid'):
+        case = {'fenced-forward':'forward','fenced-reverse':'reverse','fenced-invalid':'malformed'}[case]
     state = root/'state'
     events = list(map(json.loads,(state/'events').read_text().splitlines()))
     log = (root/'count').read_text().splitlines()
+    if original in ('fenced-forward','fenced-reverse'):
+        assert sorted(x for x in log if x.startswith('json-fence ')) == [
+            'json-fence audit','json-fence checksum','json-fence revenue','json-fence units']
+    if original=='fenced-invalid':
+        assert 'invalid-frame revenue' in log
     usage = [line.split() for line in log if line.startswith('usage ')]
     pending = [line.split() for line in log if line.startswith('pending ')]
     if case=='truncated':

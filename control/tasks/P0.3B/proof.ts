@@ -1,22 +1,32 @@
 import assert from 'node:assert/strict'
 import { z } from 'zod'
 
-export const revision = '2df6079f1a5802004d36c97169cdeac7e66b9529'
+export const revision = '6411b64b82e3f2ed488b4dab28299bb817826f7e'
 export const model = 'claude-haiku-4-5-20251001'
 export const expected = {units: 11, revenue: 57, check: 68}
 export const schema = z.strictObject({units:z.literal(11), revenue:z.literal(57), check:z.literal(68)})
 export const roles = ['units','revenue','audit','checksum'] as const
 type Role = typeof roles[number]
 export const fixture = 'Sales lines (quantity, unit price): (5,3),(6,7).'
-const contract=(role:Role)=>' Return only compact JSON {"role":"'+role+'","value":N} replacing N with your integer. No prose.'
+const contract=(role:Role)=>' Return only compact JSON {"role":"'+role+'","value":N} replacing N with your integer. Use bare JSON without Markdown, whitespace or commentary.'
 export const prompts = {
   units: fixture+' Calculate total quantity.'+contract('units'),
   revenue: fixture+' Calculate total sales value.'+contract('revenue'),
   audit: 'Call checksum once via Agent to sum 11 and 57. Use its value.'+contract('audit'),
   checksum: 'Sum 11 and 57.'+contract('checksum')
 }
-export function decode(role:Role,raw:string){
-  assert(raw.length<=80)
+// Only the observed LF wrapper is permitted. Never trim or search for substrings.
+const opening='```json\n'
+const closing='\n```'
+export function unframe(raw:string){
+  assert(Buffer.byteLength(raw,'utf8')<=92)
+  const payload=raw.startsWith(opening) && raw.endsWith(closing)
+    ? raw.slice(opening.length,-closing.length) : raw
+  assert(payload.length<=80)
+  return payload
+}
+export function decode(role:Role,message:string){
+  const raw=unframe(message)
   const data=z.strictObject({role:z.literal(role),value:z.number().int().nonnegative()}).parse(JSON.parse(raw))
   assert(raw===JSON.stringify(data))
   return data.value

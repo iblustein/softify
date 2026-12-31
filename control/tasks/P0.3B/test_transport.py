@@ -39,7 +39,11 @@ class Transport(unittest.TestCase):
             for k in decision:
                 with self.assertRaises(ValueError):
                     consume({**decision,k:None},candidate,actual,root)
+            with self.assertRaises(ValueError):
+                consume(dict(decision,task='2df6079f1a5802004d36c97169cdeac7e66b9529'),candidate,actual,root)
+            self.assertFalse((root/'consumed-004').exists())
             consume(decision,candidate,actual,root)
+            self.assertTrue((root/'consumed-004').exists())
             with self.assertRaises(FileExistsError):
                 consume(decision,candidate,actual,root)
 

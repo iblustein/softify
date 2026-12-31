@@ -12,9 +12,17 @@ def result(role,value):
         time.sleep(.12)
     if role=='revenue' and case=='malformed':
         return 'Total is 57.'
-    if role==('units' if case=='reverse' else 'revenue'):
+    if role==('units' if case in ('reverse','fenced-reverse') else 'revenue'):
         time.sleep(.18)
-    return json.dumps(dict(role=role,value=value),separators=(',',':'))
+    body = json.dumps(dict(role=role,value=value),separators=(',',':'))
+    if case.startswith('fenced-'):
+        framed = '```json\n'+body+'\n```'
+        if case=='fenced-invalid' and role=='revenue':
+            print('invalid-frame',role,flush=True)
+            return framed+' trailing'
+        print('json-fence',role,flush=True)
+        return framed
+    return body
 
 
 def reply(handler, data):
@@ -36,7 +44,7 @@ def reply(handler, data):
             blocks = [call('audit')]
         else:
             blocks = [call('units'),call('revenue')]
-            if case=='reverse':
+            if case in ('reverse','fenced-reverse'):
                 blocks.reverse()
             if case=='serial':
                 blocks.pop()
