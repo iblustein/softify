@@ -1,4 +1,10 @@
-# NEO-LIVE-006 — One real, supervised server agent invocation
+# NEO-LIVE-006 — WITHDRAWN: do not execute
+
+Owner corrected the objective: autonomous ARCHITECT-to-LINK-to-NEO dispatch, not a repeated supervised TANK relay or direct NEO invocation. The previously documented single-run proposal below is retained solely as historical evidence and is withdrawn. No invocation/wake is authorized by this record. No execution was initiated by ARCHITECT. Existing HOLD and prior stage gates continue to apply.
+
+---
+
+# Historical proposal (withdrawn)
 
 Date: 2026-12-31. Owner approved one run in coordinator chat, with USD 1 planned maximum. Strategic decision: defer autonomous server TANK and retain local supervised TANK for bootstrap/DevOps. Preserve NEO (Claude Agent SDK development lead), TRINITY (independent Codex QA), LINK and prior evidence. This scope record is not an executable runtime grant. P0.4C activation/dispatch HOLD remains unchanged; no autonomous LINK wake is authorized here.
 
