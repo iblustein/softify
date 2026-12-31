@@ -10,7 +10,7 @@ import socket
 import threading
 import time
 
-TASK = '6411b64b82e3f2ed488b4dab28299bb817826f7e'
+TASK = '236269776602c00f77032837d73b5e7590bde1f8'
 MODEL = 'claude-haiku-4-5-20251001'
 HOST = 'api.anthropic.com'
 FILES = ('gate.py','transport.py','proof.ts','runner.ts','package.json','package-lock.json',
@@ -38,7 +38,7 @@ def consume(decision, candidate, actual, ledger):
     if decision != dict(task=TASK,candidate=candidate,digest=actual,decision='ARCHITECT-GO',
                         controls=True,reserve_cents=25,new_cents=260):
         raise ValueError()
-    with (ledger/'consumed-004').open('xb') as f:
+    with (ledger/'consumed-005').open('xb') as f:
         f.write(json.dumps(decision).encode())
         f.flush()
         os.fsync(f.fileno())

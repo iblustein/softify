@@ -46,7 +46,7 @@ const hook:HookCallback=async h=>{
         assert(h.tool_use_id && !toolIds.has(h.tool_use_id))
         toolIds.add(h.tool_use_id)
         const updatedInput=output?p.validate(h.tool_input):p.reserve(h.tool_name,h.tool_input,h.agent_id)
-        record({event:'permit',tool:h.tool_name,role:'subagent_type' in updatedInput?updatedInput.subagent_type:undefined,id:h.tool_use_id,parent:h.agent_id})
+        record({event:'permit',backgroundRequested:'run_in_background' in (h.tool_input as object) && (h.tool_input as {run_in_background?:boolean}).run_in_background===true,tool:h.tool_name,role:'subagent_type' in updatedInput?updatedInput.subagent_type:undefined,id:h.tool_use_id,parent:h.agent_id})
         return {hookSpecificOutput:{hookEventName:'PreToolUse',permissionDecision:'allow',updatedInput}}
       }
       case 'SubagentStart':
@@ -62,7 +62,11 @@ const hook:HookCallback=async h=>{
     record({event:h.hook_event_name,id:h.agent_id,role:h.agent_type,value:p.done.get(h.agent_type as typeof roles[number])})
     return {}
   }catch{
-    record({event:'denied',kind:h.hook_event_name,role:h.agent_type,tool:'tool_name' in h?h.tool_name:null})
+    const denied=h.hook_event_name==='PreToolUse'?{
+      tool:h.tool_name,parent:h.agent_id,id:h.tool_use_id,
+      targetPresent:!!h.tool_input && typeof h.tool_input==='object' && Object.hasOwn(h.tool_input,'subagent_type')
+    }:{}
+    record({event:'denied',kind:h.hook_event_name,role:h.agent_type,...denied})
     await cancel()
     return {continue:false}
   }
@@ -83,7 +87,7 @@ async function run(){
     HOME:home,PATH:'/nonexistent',LANG:'C.UTF-8',TMPDIR:home,
     ANTHROPIC_BASE_URL:'http://127.0.0.1:'+addr.port,ANTHROPIC_API_KEY:'local-placeholder',
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC:'1',DISABLE_AUTOUPDATER:'1',
-    CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH:'2',CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS:'2',
+    CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS:'1',CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH:'2',CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS:'2',
     CLAUDE_CODE_DISABLE_BACKGROUND_TASKS:'1',CLAUDE_AUTO_BACKGROUND_TASKS:'0',CLAUDE_CODE_MAX_OUTPUT_TOKENS:'2048',CLAUDE_CODE_MAX_RETRIES:'0'
   }
   const opts:Options={
@@ -113,7 +117,8 @@ async function run(){
         if(m.type==='system' && m.subtype==='init'){
           assert(!session || m.session_id===session)
           session=m.session_id
-          record({event:'init',session,tools:m.tools,model:m.model})
+          assert(m.agents?.length===roles.length && roles.every(role=>m.agents?.includes(role)))
+          record({event:'init',namedOnly:true,session,tools:m.tools,model:m.model})
           assert(m.tools.every(t=>['Task','Agent','StructuredOutput'].includes(t)) && m.mcp_servers.length===0)
         }
         if(m.type==='assistant' && m.parent_tool_use_id) record({event:'child',parent:m.parent_tool_use_id})

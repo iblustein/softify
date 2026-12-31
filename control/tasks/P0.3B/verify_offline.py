@@ -32,6 +32,39 @@ def verify(root, case):
     assert (state/'consumed').exists()
     assert not select('uncertain')
     assert all(set(x['tools']) <= {'Agent','Task','StructuredOutput'} for x in select('init'))
+    assert select('init') and all(x['namedOnly'] for x in select('init'))
+    schema_count=log.count('nested-schema optional-string explicit-prompt')
+    if case in ('missing','wrong','default','unknown','fork','duplicate','parent','depth'):
+        assert not (state/'complete').exists() and not (state/'checkpoint').exists()
+        assert select('denied') and len(select('sealed'))==1 and select('halt')
+        boundary=next(i for i,x in enumerate(log) if x.startswith('cancelled '))
+        admitted=int(log[boundary].split()[1])
+        assert admitted==len(usage)==sum(x.startswith('admitted ') for x in log)
+        assert not any(x.startswith('admitted ') for x in log[boundary:])
+        starts=select('SubagentStart')
+        deny=select('denied')[0]
+        assert sorted(e['role'] for e in starts[:2])==['revenue','units']
+        if case=='parent':
+            assert admitted==4 and len(starts)==2 and not deny.get('parent')
+            assert deny['tool']=='Agent' and deny['targetPresent']
+            return
+        assert schema_count and starts[2]['role']=='audit'
+        audit=starts[2]['id']
+        assert len({e['id'] for e in starts})==len(starts)
+        if case in ('depth','duplicate'):
+            assert len(starts)==4 and starts[3]['role']=='checksum'
+            assert [e['parent'] for e in select('permit') if e.get('role')=='checksum']==[audit]
+            if case=='depth':
+                assert log.count('depth-attempt')==log.count('depth-denied')==1
+                assert deny['role']=='checksum'
+                return
+            assert admitted==7
+        else:
+            assert admitted==5 and len(starts)==3
+        assert deny['kind']=='PreToolUse' and deny['role']=='audit' and deny['parent']==audit
+        assert deny['tool']=='Agent' and deny['targetPresent']==(case!='missing')
+        assert deny['id'] and deny['id'] not in {x['id'] for x in select('permit')}
+        return
     if case in ('serial','malformed','forbidden'):
         assert not (state/'complete').exists() and not (state/'checkpoint').exists()
         assert select('denied') and len(select('sealed'))==1 and select('halt')
@@ -46,6 +79,11 @@ def verify(root, case):
         if case=='malformed':
             assert select('denied')[0]['role']=='revenue'
         return
+    assert schema_count==2
+    if case=='background':
+        assert log.count('background-requested')==1
+        assert not any(x['backgroundRequested'] for x in select('permit'))
+        case='forward'
     assert case in ('forward','reverse')
     assert not select('halt') and not select('denied')
     assert len(select('init'))==2 and len({e['session'] for e in select('init')})==1
@@ -62,6 +100,7 @@ def verify(root, case):
     assert {x['role']:x['value'] for x in stop}==dict(units=11,revenue=57,checksum=68,audit=68)
     assert permits[-1]['role']=='checksum' and permits[-1]['parent']==start[2]['id']
     assert start[2]['role']=='audit' and start[3]['role']=='checksum'
+    assert events.index(stop[2]) < events.index(stop[3])
     assert stop[2]['role']=='checksum' and stop[3]['role']=='audit'
     assert stop[0]['role']==('units' if case=='forward' else 'revenue')
     assert len(usage)==9

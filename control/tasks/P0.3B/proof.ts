@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { z } from 'zod'
 
-export const revision = '6411b64b82e3f2ed488b4dab28299bb817826f7e'
+export const revision = '236269776602c00f77032837d73b5e7590bde1f8'
 export const model = 'claude-haiku-4-5-20251001'
 export const expected = {units: 11, revenue: 57, check: 68}
 export const schema = z.strictObject({units:z.literal(11), revenue:z.literal(57), check:z.literal(68)})
@@ -12,7 +12,7 @@ const contract=(role:Role)=>' Return only compact JSON {"role":"'+role+'","value
 export const prompts = {
   units: fixture+' Calculate total quantity.'+contract('units'),
   revenue: fixture+' Calculate total sales value.'+contract('revenue'),
-  audit: 'Call checksum once via Agent to sum 11 and 57. Use its value.'+contract('audit'),
+  audit: 'Call checksum once via Agent with subagent_type="checksum" in the foreground to sum 11 and 57. Never omit the target or use a default. Use its value.'+contract('audit'),
   checksum: 'Sum 11 and 57.'+contract('checksum')
 }
 // Only the observed LF wrapper is permitted. Never trim or search for substrings.
