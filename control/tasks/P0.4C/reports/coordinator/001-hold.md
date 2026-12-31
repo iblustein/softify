@@ -1,0 +1,5 @@
+# P0.4C — Review checkpoint: HOLD
+
+The supervised reviewer reports verified access to the sealed P0.4B review artifact and matching integrity, but has identified material prerequisites outstanding for safe activation. The earlier 218/218 offline result is reported evidence; independently reproduced regression results are still pending. No READY or live completion is evidenced in Git. No activation, dispatch, inference, permission changes or service changes were reported.
+
+ARCHITECT accepts the hold and does not authorize relaxing review or runtime boundaries. Next proposed increment is a narrowly scoped remediation addressing only the reviewed prerequisites, independent reproduction of baseline and corrected-candidate tests, and a bounded bootstrap readiness re-review. Preserve the original artifact and prior reports. No activation until the corrected exact candidate is reviewed and all approved prerequisites pass. No new implementation scope is authorized by this status report; explicit owner approval is needed. Technical review findings and operational details remain in protected storage.
