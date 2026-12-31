@@ -71,6 +71,16 @@ This applies to future P0.4/P0.5 foundation acceptance and ongoing product devel
 6. P0.6: deliver one small real code change through coordinator -> Claude lead/subagents -> independent Codex -> coordinator decision, including baseline and post-change checks, review and reproducible evidence. Do not deploy without approval.
 7. Phase 1: audit existing product, define a viable standalone commerce architecture and prioritized incremental roadmap; begin tested product delivery, not another documentation-only cycle. Continue improving orchestration alongside actual product work.
 
+## Strategic priority — workstation-independent delivery first (owner direction 2026-12-31)
+
+Optimize for the earliest safe, measurable autonomous engineering delivery loop without the owner's local IDE. Retain supervised bootstrap only as a break-glass path. Treat FR-003 (server-side TANK) as an immediate foundation priority at the next scoped review, not a feature postponed until all advanced SDK capabilities are proven. Complete the current offline diagnostic and review its evidence; do not make further nested delegation experiments a prerequisite for the minimum delivery loop. If necessary, explicitly defer advanced nested delegation and revise its acceptance scope through an owner-approved decision, without claiming unsupported features passed. Do not weaken authentication, budget, isolation, independent QA, durable evidence or restart/recovery safeguards to gain speed.
+
+The next minimum operational milestone is a bounded coordinator-issued task admitted by LINK, executed by an isolated on-server actor (including TANK for maintenance), independently verified as applicable, and reported via immutable Git evidence followed by private notification, with no local IDE session or manual prompt forwarding. Prove one small real engineering delivery across NEO and TRINITY after the required admission and recovery gates. Prefer the smallest safe implementation; distinguish demonstrably working capability from deferred capability. Review functionality, supervision effort, throughput, reliability, spend and remaining risks with the owner before expanding scope.
+
+At that checkpoint, evaluate FR-002: a versioned, project-neutral reusable factory that could be instantiated for other authorized repositories and engineering projects, independently of the commerce product. Consider separate environments and isolated project configuration/identities/state/credentials/budgets; never copy private operational state or credentials between environments. Keep project-specific development workflows and release controls configurable. No decision to clone, provision, integrate another project, or change repository structure has been made. This is a future option only. Existing public-safe reporting and owner approval rules remain in force.
+
+This sequencing decision takes precedence over earlier roadmap language suggesting FR-003 must await proof of every advanced SDK capability. It does not authorize new inference, general dispatch, installation, privilege changes, deployment or other runtime work. Obtain a separate bounded task approval after reviewing the current offline diagnostic.
+
 ## Research basis (public sources)
 - https://academy.claude.com/collections/build-with-claude
 - https://code.claude.com/docs/en/agent-sdk/overview
